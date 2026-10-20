@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['watermark_37',['watermark',['../classElibriWatermarkingClient.html#a0c799c9eb35b2e42598d01d46e06c638',1,'ElibriWatermarkingClient']]]
+  ['watermark_52',['watermark',['../classElibri_1_1Watermarking_1_1WatermarkingClient.html#ad45eb6edb3d08207d58bb0b50543a928',1,'Elibri::Watermarking::WatermarkingClient']]]
 ];

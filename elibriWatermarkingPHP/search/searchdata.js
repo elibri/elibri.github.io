@@ -1,10 +1,9 @@
 var indexSectionsWithContent =
 {
-  0: "_abdesw",
-  1: "e",
-  2: "_adsw",
-  3: "w",
-  4: "b"
+  0: "_abcdefhinprsuw",
+  1: "acefhinprsuw",
+  2: "_adrsw",
+  3: "b"
 };
 
 var indexSectionNames =
@@ -12,8 +11,7 @@ var indexSectionNames =
   0: "all",
   1: "classes",
   2: "functions",
-  3: "groups",
-  4: "pages"
+  3: "pages"
 };
 
 var indexSectionLabels =
@@ -21,7 +19,6 @@ var indexSectionLabels =
   0: "Wszystko",
   1: "Klasy",
   2: "Funkcje",
-  3: "Grupay",
-  4: "Strony"
+  3: "Strony"
 };
 

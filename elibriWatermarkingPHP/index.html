@@ -8,7 +8,7 @@
         <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
         <meta name="generator" content="Doxygen 1.9.1"/>
         <script type="text/javascript" src="https://code.jquery.com/jquery-2.1.1.min.js"></script>
-        <title>Moduł &nbsp; PHP &nbsp; dla &nbsp; API &nbsp; Watermarkingu &nbsp; elibri: Biblioteka do obsługi API watermarkingu eLibri</title>
+        <title>Moduł &nbsp; PHP &nbsp; dla &nbsp; API &nbsp; Watermarkingu &nbsp; elibri: Biblioteka do obsługi API watermarkingu elibri</title>
         <!--<link href="tabs.css" rel="stylesheet" type="text/css"/>-->
         <script type="text/javascript" src="dynsections.js"></script>
         <link href="search/search.css" rel="stylesheet" type="text/css"/>
@@ -24,7 +24,7 @@
         <nav class="navbar navbar-default" role="navigation">
             <div class="container">
                 <div class="navbar-header">
-                    <a class="navbar-brand">Moduł &nbsp; PHP &nbsp; dla &nbsp; API &nbsp; Watermarkingu &nbsp; elibri </a>
+                    <a class="navbar-brand">Moduł &nbsp; PHP &nbsp; dla &nbsp; API &nbsp; Watermarkingu &nbsp; elibri 1.0.0</a>
                 </div>
                 <ul class="nav navbar-nav">
                     <li><a href="index.html">Strona główna</a></li>
@@ -74,69 +74,120 @@ $(function() {
 
 <div class="PageDoc"><div class="header">
   <div class="headertitle">
-<div class="title">Biblioteka do obsługi API watermarkingu eLibri </div>  </div>
+<div class="title">Biblioteka do obsługi API watermarkingu elibri </div>  </div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><h1><a class="anchor" id="intro_sec"></a>
 Wprowadzenie</h1>
-<p><a href="https://www.elibri.com.pl">elibri</a> jest systemem stworzonym dla wydawnictw, które mogą za jego pośrednictwem sprzedawać swoje ebooki na swoich stronach internetowych, jak i na stronach współpracująch firm. Pełna dokumentacja API znajduje si się pod adresem <a href="https://www.elibri.com.pl/doc/watermarking/">https://www.elibri.com.pl/doc/watermarking/</a></p>
+<p><a href="https://www.elibri.com.pl">elibri</a> jest systemem stworzonym dla wydawnictw, które mogą za jego pośrednictwem sprzedawać swoje ebooki na swoich stronach internetowych, jak i na stronach współpracujących firm. Pełna dokumentacja API znajduje się pod adresem <a href="https://www.elibri.com.pl/doc/watermarking/">https://www.elibri.com.pl/doc/watermarking/</a></p>
 <h1><a class="anchor" id="install_sec"></a>
 Instalacja</h1>
-<p>Proszę instalować bibliotekę ze źródeł: <a href="https://github.com/elibri/elibriWatermarkingPHP">https://github.com/elibri/elibriWatermarkingPHP</a></p>
+<p>Bibliotekę instalujemy przez <a href="https://getcomposer.org">Composera</a>:</p>
+<div class="fragment"><div class="line">composer require elibri/watermarking-client</div>
+</div><!-- fragment --><p>Wymagane jest PHP 7.4 lub nowsze oraz rozszerzenia <b>curl</b> i <b>json</b>. Źródła: <a href="https://github.com/elibri/elibriWatermarkingPHP">https://github.com/elibri/elibriWatermarkingPHP</a></p>
 <h1><a class="anchor" id="update"></a>
-Aktualizacja biblioteki po 18.09.2024</h1>
+Aktualizacja do wersji 1.0</h1>
+<p>Wersja 1.0 nie jest zgodna wstecz z serią 0.x:</p>
 <ul>
-<li>Z metody watermark zostały usunięte parametry $title_postfix oraz $client_id.</li>
-<li>Została usunięta niepotrzebna już metoda retry.</li>
+<li>Biblioteka jest instalowana Composerem i ładowana przez PSR-4; nie ma już kanału PEAR ani pliku <code>elibriWatermarkingPHP.php</code>, który trzeba było ręcznie wymagać.</li>
+<li>Klasy mają przestrzenie nazw: <code>ElibriWatermarkingClient</code> to teraz <a class="el" href="classElibri_1_1Watermarking_1_1WatermarkingClient.html">Elibri\Watermarking\WatermarkingClient</a>.</li>
+<li>Wyjątki przeniesiono do <code>Elibri\Watermarking\Exception\</code> i pozbawiono przedrostka <code>Elibri</code>. Wszystkie dziedziczą po <code>ElibriException</code>.</li>
+<li>Nazwy metod są w camelCase: <code>available_files</code> to <code>availableFiles</code>, <code>soon_available_files</code> to <code>soonAvailableFiles</code>, <code>soon_unavailable_files</code> to <code>soonUnavailableFiles</code>.</li>
+<li>Certyfikaty TLS są weryfikowane, a żądania mają timeout.</li>
 </ul>
+<p>Wcześniej, 18.09.2024, z metody <code>watermark</code> zostały usunięte parametry <code>$title_postfix</code> oraz <code>$client_id</code>, a metoda <code>retry</code> została wycofana.</p>
 <h1><a class="anchor" id="usage_sec"></a>
 Użycie biblioteki</h1>
-<p>Poprzez API zlecasz watermarking książki, podając jej identyfikator (ISBN lub <a href="https://www.elibri.com.pl/doc/api/onix_record_identifiers">record reference</a>), formaty (po przecinku, na ogół 'epub,mobi', widoczny watermark, który jest umieszczony na końcu każdego rozdziału, oraz krótki tekst, który jest dołączany do tytułu książki.</p>
+<p>Poprzez API zlecasz watermarking książki, podając jej identyfikator (ISBN lub <a href="https://www.elibri.com.pl/doc/api/onix_record_identifiers">record reference</a>), formaty (tablica stałych <a class="el" href="classElibri_1_1Watermarking_1_1Format.html">Format</a> lub lista po przecinku, na ogół 'epub,mobi') oraz widoczny watermark, który jest umieszczany na końcu każdego rozdziału.</p>
 <p>Link do zwatermarkowanego pliku jest wysyłany razem z pingiem informującym o zakończeniu transakcji, więcej informacji: <a href="https://www.elibri.com.pl/doc/watermarking/ping">https://www.elibri.com.pl/doc/watermarking/ping</a></p>
-<p>Następnie niezbędne jest podpisanie umów z wydawnictwami, których pliki mają być sprzedawane z pośrednictwem systemu eLibri.</p>
-<p>API watermarkingu jest maksymalne proste, składa się z dwóch podstawowych wywołań: <b>watermark</b> oraz <b>deliver</b>. Metody te są oferowane przez klasę <a class="el" href="classElibriWatermarkingClient.html" title="ElibriAPI abstrahuje wykorzystanie API udostępniane przez eLibri.">ElibriWatermarkingClient</a></p>
+<p>Niezbędne jest podpisanie umów z wydawnictwami, których pliki mają być sprzedawane za pośrednictwem systemu elibri.</p>
+<p>API watermarkingu jest maksymalnie proste, składa się z dwóch podstawowych wywołań: <b>watermark</b> oraz <b>deliver</b>. Metody te są oferowane przez klasę <a class="el" href="classElibri_1_1Watermarking_1_1WatermarkingClient.html">WatermarkingClient</a>.</p>
 <h2><a class="anchor" id="watermark"></a>
 watermark</h2>
-<p>Sugerujemy, żeby zlecenie watermarkingu książki odbyło się jak najwcześniej, żeby klient jak najkrócej czekał na dostarczenie pliku. Wysłanie zlecenia watermarkingu nie rejestruje transakcji w systemie, można więc je wysłać w momencie, kiedy klient opuszcza koszyk, i przechodzi do płacenia. Zwatermarkowany plik jest udostępniany sklepowi dopiero po wykonaniu metody deliver.</p>
+<p>Sugerujemy, żeby zlecenie watermarkingu książki odbyło się jak najwcześniej, żeby klient jak najkrócej czekał na dostarczenie pliku. Wysłanie zlecenia watermarkingu nie rejestruje transakcji w systemie, można więc je wysłać w momencie, kiedy klient opuszcza koszyk i przechodzi do płacenia. Zwatermarkowany plik jest udostępniany sklepowi dopiero po wykonaniu metody deliver.</p>
 <h2><a class="anchor" id="deliver"></a>
 deliver</h2>
 <p>Deliver skutkuje zarejestrowaniem transakcji w systemie oraz dostarczeniem pliku. Sklep powinien na tym etapie mieć potwierdzenie dokonania płatności, ponieważ wydawnictwo obarczy go fakturą za dokonaną transakcję.</p>
-<p>Oczywiście może się zdarzyć sytuacja, że sklep zleci watermarkowanie, a nie wywoła metody deliver, bo klient nie dokonał płatności. W takiej sytuacji transakcja zostaje anulowana, i żadna ze stron nie zostanie obciążona. Wywołanie deliver musi następić w ciągu siedmiu 7 dni od wywołania watermark.</p>
+<p>Może się zdarzyć, że sklep zleci watermarkowanie, a nie wywoła metody deliver, bo klient nie dokonał płatności. W takiej sytuacji transakcja zostaje anulowana i żadna ze stron nie zostanie obciążona. Wywołanie deliver musi nastąpić w ciągu 7 dni od wywołania watermark.</p>
 <p>Po zakończeniu znakowania pliku nasz serwer łączy się z przekazanym przez Państwa URL-em (metoda POST), przekazując w parametrze trans_id identyfikator transakcji, która została ukończona. W pingu zwrotnym umieszczany jest również link do pliku, który mogą Państwo udostępnić klientom.</p>
 <h1><a class="anchor" id="av_files"></a>
 Lista dostępnych produktów</h1>
-<p>Można również pobrać listę dostępnych plików dla założenego klienta (uzwględnia ona przypisanych wydawców, oraz daty premier) Uwzględnia on również książki, dla których są wgrane wszystkie pliki, ale nie nastąpiła jeszcze jej premiera (wtedy ustawione jest pole available_date) Służy do tego metoda <a class="el" href="classElibriWatermarkingClient.html#af9a6022fe6ac97609d6726248da806bb" title="Pobierz listę dostępnych plików Za pomocą tej metody możesz pobrać listę książek, które są lub będą w...">ElibriWatermarkingClient::available_files</a></p>
+<p>Można również pobrać listę dostępnych plików dla założonego klienta (uwzględnia ona przypisanych wydawców oraz daty premier). Uwzględnia również książki, dla których wgrane są wszystkie pliki, ale nie nastąpiła jeszcze premiera - wtedy ustawione jest pole <code>available_date</code>. Służy do tego metoda <a class="el" href="classElibri_1_1Watermarking_1_1WatermarkingClient.html#a1a4a96db179905567968a9b984466eda">WatermarkingClient::availableFiles</a>.</p>
+<h1><a class="anchor" id="errors"></a>
+Obsługa błędów</h1>
+<p>Każdy wyjątek rzucany przez bibliotekę dziedziczy po <a class="el" href="classElibri_1_1Watermarking_1_1Exception_1_1ElibriException.html">ElibriException</a>, wystarczy więc przechwycić tę jedną klasę.</p>
 <h1><a class="anchor" id="Przykłady"></a>
 Przykłady</h1>
 <h2><a class="anchor" id="example1"></a>
-Przykład</h2>
-<p>W poniższym przykładzie zlecasz watermarkowanie jednej książki.</p>
+Zlecenie watermarkingu</h2>
 <div class="fragment"><div class="line">&lt;?php</div>
 <div class="line"> </div>
+<div class="line">declare(strict_types=1);</div>
 <div class="line"> </div>
-<div class="line">$book_rr = <span class="stringliteral">&quot;2a0ec1239e285ec46b11&quot;</span>;</div>
+<div class="line">use <a class="code" href="classElibri_1_1Watermarking_1_1Exception_1_1ElibriException.html">Elibri\Watermarking\Exception\ElibriException</a>;</div>
+<div class="line">use <a class="code" href="classElibri_1_1Watermarking_1_1Format.html">Elibri\Watermarking\Format</a>;</div>
+<div class="line">use <a class="code" href="classElibri_1_1Watermarking_1_1WatermarkingClient.html">Elibri\Watermarking\WatermarkingClient</a>;</div>
 <div class="line"> </div>
-<div class="line"><span class="comment">//dostępy do API eLibri</span></div>
-<div class="line">$key = <span class="stringliteral">&quot;061df0c87cd0472a5e4e5708fd788246&quot;</span>;</div>
-<div class="line">$secret = <span class="stringliteral">&quot;fbef4d3bbb30cbf502bbdb0f8ede3fc7&quot;</span>;</div>
+<div class="line">require_once __DIR__ . <span class="stringliteral">&#39;/../vendor/autoload.php&#39;</span>;</div>
 <div class="line"> </div>
-<div class="line">require_once(dirname(__FILE__) . <span class="stringliteral">&#39;/../elibriWatermarkingPHP.php&#39;</span>);</div>
+<div class="line"><span class="comment">// Dostępy do API elibri.</span></div>
+<div class="line">$token = <span class="stringliteral">&#39;061df0c87cd0472a5e4e5708fd788246&#39;</span>;</div>
+<div class="line">$secret = <span class="stringliteral">&#39;fbef4d3bbb30cbf502bbdb0f8ede3fc7&#39;</span>;</div>
 <div class="line"> </div>
-<div class="line">print <span class="stringliteral">&quot;1\n&quot;</span>;</div>
-<div class="line">$client = <span class="keyword">new</span> <a class="code" href="classElibriWatermarkingClient.html">ElibriWatermarkingClient</a>($key, $secret);</div>
+<div class="line">$bookRecordReference = <span class="stringliteral">&#39;2a0ec1239e285ec46b11&#39;</span>;</div>
 <div class="line"> </div>
-<div class="line">print <span class="stringliteral">&quot;2\n&quot;</span>;</div>
-<div class="line"><span class="comment">//zleć watermarkowanie</span></div>
-<div class="line">$transid = $client-&gt;watermark($book_rr, <span class="stringliteral">&quot;mobi,epub&quot;</span>, <span class="stringliteral">&quot;Książka dla Wojtka Kowalskiego&quot;</span>);</div>
-<div class="line">print <span class="stringliteral">&quot;transid: $transid\n&quot;</span>;</div>
+<div class="line">$client = <span class="keyword">new</span> WatermarkingClient($token, $secret);</div>
 <div class="line"> </div>
-<div class="line"><span class="comment">//potwierdzaj transakcję</span></div>
-<div class="line">print $client-&gt;deliver($transid);</div>
+<div class="line"><span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="comment">// Zleć watermarkowanie - jak najwcześniej, np. gdy klient opuszcza koszyk.</span></div>
+<div class="line">    $transId = $client-&gt;watermark(</div>
+<div class="line">        $bookRecordReference,</div>
+<div class="line">        [Format::EPUB, Format::MOBI],</div>
+<div class="line">        <span class="stringliteral">&#39;Książka dla Wojtka Kowalskiego&#39;</span></div>
+<div class="line">    );</div>
+<div class="line">    echo <span class="stringliteral">&quot;transid: $transId\n&quot;</span>;</div>
 <div class="line"> </div>
-<div class="line"><span class="comment">//czekaj na callback od elibri na zdefiniowany adres, w callbacku znajdziesz linki do zwatermarkowanych plików</span></div>
+<div class="line">    <span class="comment">// Potwierdź transakcję - dopiero po zarejestrowaniu płatności.</span></div>
+<div class="line">    echo $client-&gt;deliver($transId), <span class="stringliteral">&quot;\n&quot;</span>;</div>
 <div class="line"> </div>
-<div class="line">?&gt;</div>
-<div class="ttc" id="aclassElibriWatermarkingClient_html"><div class="ttname"><a href="classElibriWatermarkingClient.html">ElibriWatermarkingClient</a></div><div class="ttdoc">ElibriAPI abstrahuje wykorzystanie API udostępniane przez eLibri.</div><div class="ttdef"><b>Definition:</b> elibriWatermarkingClient.php:104</div></div>
+<div class="line">    <span class="comment">// Teraz czekaj na callback od elibri na zdefiniowany adres;</span></div>
+<div class="line">    <span class="comment">// w callbacku znajdziesz linki do zwatermarkowanych plików.</span></div>
+<div class="line">} <span class="keywordflow">catch</span> (ElibriException $e) {</div>
+<div class="line">    fwrite(STDERR, <span class="stringliteral">&#39;Błąd API elibri: &#39;</span> . $e-&gt;getMessage() . <span class="stringliteral">&quot;\n&quot;</span>);</div>
+<div class="line">    exit(1);</div>
+<div class="line">}</div>
+<div class="ttc" id="aclassElibri_1_1Watermarking_1_1Exception_1_1ElibriException_html"><div class="ttname"><a href="classElibri_1_1Watermarking_1_1Exception_1_1ElibriException.html">Elibri\Watermarking\Exception\ElibriException</a></div><div class="ttdef"><b>Definition:</b> ElibriException.php:13</div></div>
+<div class="ttc" id="aclassElibri_1_1Watermarking_1_1Format_html"><div class="ttname"><a href="classElibri_1_1Watermarking_1_1Format.html">Elibri\Watermarking\Format</a></div><div class="ttdef"><b>Definition:</b> Format.php:11</div></div>
+<div class="ttc" id="aclassElibri_1_1Watermarking_1_1WatermarkingClient_html"><div class="ttname"><a href="classElibri_1_1Watermarking_1_1WatermarkingClient.html">Elibri\Watermarking\WatermarkingClient</a></div><div class="ttdef"><b>Definition:</b> WatermarkingClient.php:36</div></div>
+</div><!-- fragment --><h2><a class="anchor" id="example2"></a>
+Lista dostępnych plików</h2>
+<div class="fragment"><div class="line">&lt;?php</div>
+<div class="line"> </div>
+<div class="line">declare(strict_types=1);</div>
+<div class="line"> </div>
+<div class="line">use <a class="code" href="classElibri_1_1Watermarking_1_1Exception_1_1ElibriException.html">Elibri\Watermarking\Exception\ElibriException</a>;</div>
+<div class="line">use <a class="code" href="classElibri_1_1Watermarking_1_1WatermarkingClient.html">Elibri\Watermarking\WatermarkingClient</a>;</div>
+<div class="line"> </div>
+<div class="line">require_once __DIR__ . <span class="stringliteral">&#39;/../vendor/autoload.php&#39;</span>;</div>
+<div class="line"> </div>
+<div class="line">$client = <span class="keyword">new</span> WatermarkingClient(</div>
+<div class="line">    <span class="stringliteral">&#39;061df0c87cd0472a5e4e5708fd788246&#39;</span>,</div>
+<div class="line">    <span class="stringliteral">&#39;fbef4d3bbb30cbf502bbdb0f8ede3fc7&#39;</span></div>
+<div class="line">);</div>
+<div class="line"> </div>
+<div class="line"><span class="keywordflow">try</span> {</div>
+<div class="line">    <span class="keywordflow">foreach</span> ($client-&gt;availableFiles() as $book) {</div>
+<div class="line">        printf(</div>
+<div class="line">            <span class="stringliteral">&quot;%s - %s%s\n&quot;</span>,</div>
+<div class="line">            $book[<span class="stringliteral">&#39;record_reference&#39;</span>] ?? <span class="charliteral">&#39;?&#39;</span>,</div>
+<div class="line">            $book[<span class="stringliteral">&#39;title&#39;</span>] ?? <span class="charliteral">&#39;?&#39;</span>,</div>
+<div class="line">            isset($book[<span class="stringliteral">&#39;available_date&#39;</span>]) ? <span class="stringliteral">&#39; (premiera: &#39;</span> . $book[<span class="stringliteral">&#39;available_date&#39;</span>] . <span class="charliteral">&#39;)&#39;</span> : <span class="stringliteral">&#39;&#39;</span></div>
+<div class="line">        );</div>
+<div class="line">    }</div>
+<div class="line">} <span class="keywordflow">catch</span> (ElibriException $e) {</div>
+<div class="line">    fwrite(STDERR, <span class="stringliteral">&#39;Błąd API elibri: &#39;</span> . $e-&gt;getMessage() . <span class="stringliteral">&quot;\n&quot;</span>);</div>
+<div class="line">    exit(1);</div>
+<div class="line">}</div>
 </div><!-- fragment --> </div></div><!-- PageDoc -->
 </div><!-- contents -->
 <!-- HTML footer for doxygen 1.8.8-->

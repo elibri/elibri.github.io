@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['soon_5favailable_5ffiles_33',['soon_available_files',['../classElibriWatermarkingClient.html#a30683d237fbf5ec5381871c83682d121',1,'ElibriWatermarkingClient']]],
-  ['soon_5funavailable_5ffiles_34',['soon_unavailable_files',['../classElibriWatermarkingClient.html#afafdf8a68bee4c40c4273abd68627d8b',1,'ElibriWatermarkingClient']]]
+  ['request_49',['request',['../classElibri_1_1Watermarking_1_1Http_1_1CurlHttpClient.html#a67e6b883b10e1c826c46049a0f732de8',1,'Elibri\Watermarking\Http\CurlHttpClient\request()'],['../interfaceElibri_1_1Watermarking_1_1Http_1_1HttpClient.html#a52df0b4ad623ca04ee0a2d77020c1efd',1,'Elibri\Watermarking\Http\HttpClient\request()']]]
 ];

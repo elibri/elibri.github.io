@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['deliver_3',['deliver',['../classElibriWatermarkingClient.html#a71b2829ff44480bf0bcb368832cd903c',1,'ElibriWatermarkingClient']]]
+  ['curlhttpclient_5',['CurlHttpClient',['../classElibri_1_1Watermarking_1_1Http_1_1CurlHttpClient.html',1,'Elibri::Watermarking::Http']]]
 ];

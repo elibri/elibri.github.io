@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['watermark_20',['watermark',['../classElibriWatermarkingClient.html#a693358ab8be00b75659ac71e8ff5b2ad',1,'ElibriWatermarkingClient']]],
-  ['wyjątki_21',['Wyjątki',['../group__exceptions.html',1,'']]]
+  ['noserverrespondingexception_13',['NoServerRespondingException',['../classElibri_1_1Watermarking_1_1Exception_1_1NoServerRespondingException.html',1,'Elibri::Watermarking::Exception']]],
+  ['notfoundexception_14',['NotFoundException',['../classElibri_1_1Watermarking_1_1Exception_1_1NotFoundException.html',1,'Elibri::Watermarking::Exception']]]
 ];
