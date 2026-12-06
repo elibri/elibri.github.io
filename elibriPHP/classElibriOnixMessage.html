@@ -86,6 +86,7 @@ $(function() {
 <div class="header">
   <div class="summary">
 <a href="classElibriOnixMessage-members.html">Lista wszystkich składowych</a> &#124;
+<a href="#pub-methods">Metody publiczne</a> &#124;
 <a href="#pub-static-methods">Statyczne metody publiczne</a> &#124;
 <a href="#pub-attribs">Atrybuty publiczne</a>  </div>
   <div class="headertitle">
@@ -96,6 +97,15 @@ $(function() {
 <p>Klasa abstrahująca wiadomość ONIX.  
  <a href="classElibriOnixMessage.html#details">Więcej...</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-methods"></a>
+Metody publiczne</h2></td></tr>
+<tr class="memitem:a9118fae831625f1bb5063e721717bee8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriOnixMessage.html#a9118fae831625f1bb5063e721717bee8">to_spec_array</a> ()</td></tr>
+<tr class="memdesc:a9118fae831625f1bb5063e721717bee8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wiadomość w kształcie opisanym w specyfikacji parsera ONIX (<a href="https://github.com/elibri/onix-parser-spec">https://github.com/elibri/onix-parser-spec</a>) Tablica ma dokładnie te pola i typy, które opisuje specyfikacja (liczby jako liczby, daty jako napisy, kody jako napisy), niezależnie od typów pól obiektów tej biblioteki. Po zakodowaniu funkcją json_encode (patrz <a class="el" href="classElibriOnixMessage.html#ab190eb48ca933268bde3587ea9aad5d0" title="Wiadomość jako JSON zgodny ze specyfikacją parsera ONIX - patrz to_spec_array()">to_spec_json()</a>) wynik jest identyczny z plikami expected.json specyfikacji.  <a href="classElibriOnixMessage.html#a9118fae831625f1bb5063e721717bee8">Więcej...</a><br /></td></tr>
+<tr class="separator:a9118fae831625f1bb5063e721717bee8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab190eb48ca933268bde3587ea9aad5d0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriOnixMessage.html#ab190eb48ca933268bde3587ea9aad5d0">to_spec_json</a> ()</td></tr>
+<tr class="memdesc:ab190eb48ca933268bde3587ea9aad5d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wiadomość jako JSON zgodny ze specyfikacją parsera ONIX - patrz <a class="el" href="classElibriOnixMessage.html#a9118fae831625f1bb5063e721717bee8" title="Wiadomość w kształcie opisanym w specyfikacji parsera ONIX (https://github.com/elibri/onix-parser-spe...">to_spec_array()</a>  <a href="classElibriOnixMessage.html#ab190eb48ca933268bde3587ea9aad5d0">Więcej...</a><br /></td></tr>
+<tr class="separator:ab190eb48ca933268bde3587ea9aad5d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-static-methods"></a>
 Statyczne metody publiczne</h2></td></tr>
 <tr class="memitem:ad8d21fe0a805a02819a92392053382a1"><td class="memItemLeft" align="right" valign="top">static&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriOnixMessage.html#ad8d21fe0a805a02819a92392053382a1">parse</a> ($source)</td></tr>
@@ -110,8 +120,12 @@ Atrybuty publiczne</h2></td></tr>
 <tr class="separator:a8e7d10bca0421768fa3cb18805f71e01"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae90803af1e4ffd39ff06e60cd848af30"><td class="memItemLeft" align="right" valign="top"><a id="ae90803af1e4ffd39ff06e60cd848af30"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriOnixMessage.html#ae90803af1e4ffd39ff06e60cd848af30">$header</a></td></tr>
-<tr class="memdesc:ae90803af1e4ffd39ff06e60cd848af30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nagłówek wiadomości - <a class="el" href="classElibriHeader.html" title="Klasa reprezentująca dane nagłówka ONIX.">ElibriHeader</a>. <br /></td></tr>
+<tr class="memdesc:ae90803af1e4ffd39ff06e60cd848af30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nagłówek wiadomości - <a class="el" href="classElibriHeader.html" title="Klasa reprezentująca dane nagłówka ONIX.">ElibriHeader</a>, NULL jeśli wiadomość nie ma nagłówka. <br /></td></tr>
 <tr class="separator:ae90803af1e4ffd39ff06e60cd848af30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a008e0590880f27ccb7c69b8b1ce13ca7"><td class="memItemLeft" align="right" valign="top"><a id="a008e0590880f27ccb7c69b8b1ce13ca7"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriOnixMessage.html#a008e0590880f27ccb7c69b8b1ce13ca7">$release</a></td></tr>
+<tr class="memdesc:a008e0590880f27ccb7c69b8b1ce13ca7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wersja ONIX-a z atrybutu release elementu ONIXMessage, np. '3.1'. <br /></td></tr>
+<tr class="separator:a008e0590880f27ccb7c69b8b1ce13ca7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Opis szczegółowy</h2>
 <div class="textblock"><p>Klasa abstrahująca wiadomość ONIX. </p>
@@ -148,6 +162,46 @@ Atrybuty publiczne</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Zwraca</dt><dd>instancję <a class="el" href="classElibriOnixMessage.html" title="Klasa abstrahująca wiadomość ONIX.">ElibriOnixMessage</a> </dd></dl>
+
+</div>
+</div>
+<a id="a9118fae831625f1bb5063e721717bee8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9118fae831625f1bb5063e721717bee8">&#9670;&nbsp;</a></span>to_spec_array()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ElibriOnixMessage::to_spec_array </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Wiadomość w kształcie opisanym w specyfikacji parsera ONIX (<a href="https://github.com/elibri/onix-parser-spec">https://github.com/elibri/onix-parser-spec</a>) Tablica ma dokładnie te pola i typy, które opisuje specyfikacja (liczby jako liczby, daty jako napisy, kody jako napisy), niezależnie od typów pól obiektów tej biblioteki. Po zakodowaniu funkcją json_encode (patrz <a class="el" href="classElibriOnixMessage.html#ab190eb48ca933268bde3587ea9aad5d0" title="Wiadomość jako JSON zgodny ze specyfikacją parsera ONIX - patrz to_spec_array()">to_spec_json()</a>) wynik jest identyczny z plikami expected.json specyfikacji. </p>
+<dl class="section return"><dt>Zwraca</dt><dd>Array z kluczami release, header i products </dd></dl>
+
+</div>
+</div>
+<a id="ab190eb48ca933268bde3587ea9aad5d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab190eb48ca933268bde3587ea9aad5d0">&#9670;&nbsp;</a></span>to_spec_json()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ElibriOnixMessage::to_spec_json </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Wiadomość jako JSON zgodny ze specyfikacją parsera ONIX - patrz <a class="el" href="classElibriOnixMessage.html#a9118fae831625f1bb5063e721717bee8" title="Wiadomość w kształcie opisanym w specyfikacji parsera ONIX (https://github.com/elibri/onix-parser-spe...">to_spec_array()</a> </p>
+<dl class="section return"><dt>Zwraca</dt><dd>String </dd></dl>
 
 </div>
 </div>

@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['full_5ftitle_728',['full_title',['../classElibriTitleElement.html#a5e4e13687b7504943ae6f08670637a77',1,'ElibriTitleElement\full_title()'],['../classElibriTitleDetail.html#afb915f2bed8a77f8dbea7ad505b80559',1,'ElibriTitleDetail\full_title()'],['../classElibriCollection.html#ab8f5a0bc4f00e023130b2ec15039b602',1,'ElibriCollection\full_title()']]]
+  ['date_811',['date',['../classElibriSpec.html#acfd5532e1064f9ef969277fd940ba756',1,'ElibriSpec']]],
+  ['datestamp_812',['datestamp',['../classElibriSpec.html#a51a4b4ee9d4f9cab83e4c7177ffb36ad',1,'ElibriSpec']]],
+  ['description_813',['description',['../classElibriSpec.html#abe526e86fd4a72872e0fcdf3fefc36cd',1,'ElibriSpec']]]
 ];

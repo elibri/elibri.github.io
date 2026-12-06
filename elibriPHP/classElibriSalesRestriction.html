@@ -102,6 +102,10 @@ Metody publiczne</h2></td></tr>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriSalesRestriction.html#a1925eb4df216c9c2ae1087efb5f7aac8">__construct</a> ($xml_fragment)</td></tr>
 <tr class="memdesc:a1925eb4df216c9c2ae1087efb5f7aac8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Konstruuj obiekt na bazie fragmentu xml-a. <br /></td></tr>
 <tr class="separator:a1925eb4df216c9c2ae1087efb5f7aac8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a077bb1c438abe365f47ac2650999f381"><td class="memItemLeft" align="right" valign="top"><a id="a077bb1c438abe365f47ac2650999f381"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriSalesRestriction.html#a077bb1c438abe365f47ac2650999f381">to_spec_array</a> ()</td></tr>
+<tr class="memdesc:a077bb1c438abe365f47ac2650999f381"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dane w kształcie opisanym w specyfikacji parsera ONIX - patrz <a class="el" href="classElibriOnixMessage.html#a9118fae831625f1bb5063e721717bee8" title="Wiadomość w kształcie opisanym w specyfikacji parsera ONIX (https://github.com/elibri/onix-parser-spe...">ElibriOnixMessage::to_spec_array()</a> <br /></td></tr>
+<tr class="separator:a077bb1c438abe365f47ac2650999f381"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
 Atrybuty publiczne</h2></td></tr>
@@ -111,15 +115,19 @@ Atrybuty publiczne</h2></td></tr>
 <tr class="separator:a76cad059bf324055424e7043510a7878"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae4c2911723c67ccd418a5086552130d3"><td class="memItemLeft" align="right" valign="top"><a id="ae4c2911723c67ccd418a5086552130d3"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriSalesRestriction.html#ae4c2911723c67ccd418a5086552130d3">$outlet_name</a></td></tr>
-<tr class="memdesc:ae4c2911723c67ccd418a5086552130d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nazwa sieci, która posiada wyłączność <br /></td></tr>
+<tr class="memdesc:ae4c2911723c67ccd418a5086552130d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Nazwa sieci, która posiada wyłączność; NULL, jeśli sieć jest wskazana tylko identyfikatorem ($outlet_identifier) <br /></td></tr>
 <tr class="separator:ae4c2911723c67ccd418a5086552130d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f349e1e069428a416c833aaa11a00f6"><td class="memItemLeft" align="right" valign="top"><a id="a1f349e1e069428a416c833aaa11a00f6"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriSalesRestriction.html#a1f349e1e069428a416c833aaa11a00f6">$outlet_identifier</a></td></tr>
+<tr class="memdesc:a1f349e1e069428a416c833aaa11a00f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identyfikator sieci, która posiada wyłączność - instancja <a class="el" href="classElibriSalesOutletIdentifier.html" title="Identyfikator sieci, która ma wyłączność na sprzedaż produktu.">ElibriSalesOutletIdentifier</a> albo NULL. <br /></td></tr>
+<tr class="separator:a1f349e1e069428a416c833aaa11a00f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a87472851fac914d97b27ca76be333576"><td class="memItemLeft" align="right" valign="top"><a id="a87472851fac914d97b27ca76be333576"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriSalesRestriction.html#a87472851fac914d97b27ca76be333576">$end_date</a></td></tr>
-<tr class="memdesc:a87472851fac914d97b27ca76be333576"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data końca wyłączności, jako YYYYMMDD. <br /></td></tr>
+<tr class="memdesc:a87472851fac914d97b27ca76be333576"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data końca wyłączności, jako YYYYMMDD; NULL, jeśli wyłączność jest bezterminowa. <br /></td></tr>
 <tr class="separator:a87472851fac914d97b27ca76be333576"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a484856529462c8068ab855c6896d1f58"><td class="memItemLeft" align="right" valign="top"><a id="a484856529462c8068ab855c6896d1f58"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriSalesRestriction.html#a484856529462c8068ab855c6896d1f58">$end_date_as_datetime</a></td></tr>
-<tr class="memdesc:a484856529462c8068ab855c6896d1f58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data końca wyłączności, jako instancja DateTime. <br /></td></tr>
+<tr class="memdesc:a484856529462c8068ab855c6896d1f58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data końca wyłączności, jako instancja DateTime; NULL, jeśli wyłączność jest bezterminowa. <br /></td></tr>
 <tr class="separator:a484856529462c8068ab855c6896d1f58"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1b756a05590b62aac0005fd6cf77f7a9"><td class="memItemLeft" align="right" valign="top"><a id="a1b756a05590b62aac0005fd6cf77f7a9"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriSalesRestriction.html#a1b756a05590b62aac0005fd6cf77f7a9">$type_name</a></td></tr>

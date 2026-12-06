@@ -104,6 +104,10 @@ Metody publiczne</h2></td></tr>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriContributor.html#a8f20541709ebecc3cad72da9c6f981eb">__construct</a> ($xml_fragment)</td></tr>
 <tr class="memdesc:a8f20541709ebecc3cad72da9c6f981eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Konstruuj obiekt na bazie fragmentu xml-a. <br /></td></tr>
 <tr class="separator:a8f20541709ebecc3cad72da9c6f981eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a466ab713fffd2ac9b76b7f0171447876"><td class="memItemLeft" align="right" valign="top"><a id="a466ab713fffd2ac9b76b7f0171447876"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriContributor.html#a466ab713fffd2ac9b76b7f0171447876">to_spec_array</a> ()</td></tr>
+<tr class="memdesc:a466ab713fffd2ac9b76b7f0171447876"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dane w kształcie opisanym w specyfikacji parsera ONIX - patrz <a class="el" href="classElibriOnixMessage.html#a9118fae831625f1bb5063e721717bee8" title="Wiadomość w kształcie opisanym w specyfikacji parsera ONIX (https://github.com/elibri/onix-parser-spe...">ElibriOnixMessage::to_spec_array()</a> <br /></td></tr>
+<tr class="separator:a466ab713fffd2ac9b76b7f0171447876"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
 Atrybuty publiczne</h2></td></tr>
@@ -121,7 +125,7 @@ Atrybuty publiczne</h2></td></tr>
 <tr class="separator:aecdf82a86372fe1a26b2df82b3b526d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac383bef1dd33347920fbdd076052da64"><td class="memItemLeft" align="right" valign="top"><a id="ac383bef1dd33347920fbdd076052da64"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriContributor.html#ac383bef1dd33347920fbdd076052da64">$from_language</a></td></tr>
-<tr class="memdesc:ac383bef1dd33347920fbdd076052da64"><td class="mdescLeft">&#160;</td><td class="mdescRight">dotyczy tylko tłumacza - z jakiego języka nastąpiło tłumaczenie <br /></td></tr>
+<tr class="memdesc:ac383bef1dd33347920fbdd076052da64"><td class="mdescLeft">&#160;</td><td class="mdescRight">z jakiego języka nastąpiło tłumaczenie - najczęściej u tłumacza, ale odczytywane dla każdej roli <br /></td></tr>
 <tr class="separator:ac383bef1dd33347920fbdd076052da64"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7214cd9db6252144a3b318dcda2403d7"><td class="memItemLeft" align="right" valign="top"><a id="a7214cd9db6252144a3b318dcda2403d7"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriContributor.html#a7214cd9db6252144a3b318dcda2403d7">$titles_before_names</a></td></tr>
@@ -147,10 +151,14 @@ Atrybuty publiczne</h2></td></tr>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriContributor.html#a4a12aa91a788ece076f2020e3749ce0d">$biographical_note</a></td></tr>
 <tr class="memdesc:a4a12aa91a788ece076f2020e3749ce0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">biogram osoby <br /></td></tr>
 <tr class="separator:a4a12aa91a788ece076f2020e3749ce0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab90c7bcb1b39335b500ed7d49696c47b"><td class="memItemLeft" align="right" valign="top"><a id="ab90c7bcb1b39335b500ed7d49696c47b"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriContributor.html#ab90c7bcb1b39335b500ed7d49696c47b">$unnamed_persons</a></td></tr>
-<tr class="memdesc:ab90c7bcb1b39335b500ed7d49696c47b"><td class="mdescLeft">&#160;</td><td class="mdescRight">true, jeśli praca zbiorowa <br /></td></tr>
+<tr class="memitem:ab90c7bcb1b39335b500ed7d49696c47b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriContributor.html#ab90c7bcb1b39335b500ed7d49696c47b">$unnamed_persons</a></td></tr>
 <tr class="separator:ab90c7bcb1b39335b500ed7d49696c47b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a735d3ade9000d4e159905fcf4dcacb82"><td class="memItemLeft" align="right" valign="top"><a id="a735d3ade9000d4e159905fcf4dcacb82"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriContributor.html#a735d3ade9000d4e159905fcf4dcacb82">$various_persons</a> = false</td></tr>
+<tr class="memdesc:a735d3ade9000d4e159905fcf4dcacb82"><td class="mdescLeft">&#160;</td><td class="mdescRight">true, jeśli twórcami są różne osoby (praca zbiorowa, UnnamedPersons 04) <br /></td></tr>
+<tr class="separator:a735d3ade9000d4e159905fcf4dcacb82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2300d38ecca779605e916933566a587"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriContributor.html#ab2300d38ecca779605e916933566a587">$ai</a> = false</td></tr>
+<tr class="separator:ab2300d38ecca779605e916933566a587"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5e593a27d3814e215387099ddcaaf4e2"><td class="memItemLeft" align="right" valign="top"><a id="a5e593a27d3814e215387099ddcaaf4e2"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriContributor.html#a5e593a27d3814e215387099ddcaaf4e2">$role_name</a></td></tr>
 <tr class="memdesc:a5e593a27d3814e215387099ddcaaf4e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">rola w postaci Stringa - np. 'AUTHOR' <br /></td></tr>
@@ -159,6 +167,10 @@ Atrybuty publiczne</h2></td></tr>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriContributor.html#a970f83d0f51a5bc0d367db3621596098">$ai_generated_voice</a></td></tr>
 <tr class="memdesc:a970f83d0f51a5bc0d367db3621596098"><td class="mdescLeft">&#160;</td><td class="mdescRight">czy jest to głos wygenerowany przez AI? <br /></td></tr>
 <tr class="separator:a970f83d0f51a5bc0d367db3621596098"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30834864ddf158bf6956ef2985091f08"><td class="memItemLeft" align="right" valign="top"><a id="a30834864ddf158bf6956ef2985091f08"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriContributor.html#a30834864ddf158bf6956ef2985091f08">$ai_voice_description</a></td></tr>
+<tr class="memdesc:a30834864ddf158bf6956ef2985091f08"><td class="mdescLeft">&#160;</td><td class="mdescRight">rodzaj głosu wygenerowanego przez AI opisowo, np. 'Głos syntetyzowany - męski'; NULL, jeśli to nie jest głos AI <br /></td></tr>
+<tr class="separator:a30834864ddf158bf6956ef2985091f08"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7a54a2ee18a990d61eb1474e2e6656cd"><td class="memItemLeft" align="right" valign="top"><a id="a7a54a2ee18a990d61eb1474e2e6656cd"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriContributor.html#a7a54a2ee18a990d61eb1474e2e6656cd">$voice_name</a></td></tr>
 <tr class="memdesc:a7a54a2ee18a990d61eb1474e2e6656cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">nazwa głosu, jeśli zostało użyte AI <br /></td></tr>
@@ -195,7 +207,38 @@ Atrybuty publiczne</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Opis szczegółowy</h2>
 <div class="textblock"><p>Klasa reprezentująca osoby tworzące książkę (autor, rysownik itd) </p>
-</div></div><!-- contents -->
+</div><h2 class="groupheader">Dokumentacja atrybutów składowych</h2>
+<a id="ab2300d38ecca779605e916933566a587"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2300d38ecca779605e916933566a587">&#9670;&nbsp;</a></span>$ai</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ElibriContributor::$ai = false</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>true, jeśli twórcą jest AI - syntezowany głos lektora (wtedy również <a class="el" href="classElibriContributor.html#a970f83d0f51a5bc0d367db3621596098" title="czy jest to głos wygenerowany przez AI?">ElibriContributor::$ai_generated_voice</a>) albo AI w dowolnej roli, np. autor, tłumacz, projektant okładki (UnnamedPersons 09) </p>
+
+</div>
+</div>
+<a id="ab90c7bcb1b39335b500ed7d49696c47b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab90c7bcb1b39335b500ed7d49696c47b">&#9670;&nbsp;</a></span>$unnamed_persons</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ElibriContributor::$unnamed_persons</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>kod UnnamedPersons, gdy twórca nie jest wymieniony z nazwiska (patrz <a class="el" href="classElibriDictUnnamedPersons.html" title="Słownik.">ElibriDictUnnamedPersons</a>), inaczej null: 04 - praca zbiorowa, 05-08 - głos syntetyzowany, 09 - AI (np. autor, tłumacz, projektant okładki) </p>
+
+</div>
+</div>
+</div><!-- contents -->
 <!-- HTML footer for doxygen 1.8.8-->
 <!-- start footer part -->
 </div>

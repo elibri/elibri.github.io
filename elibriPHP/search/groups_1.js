@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['słowniki_1202',['Słowniki',['../group__dictionaries.html',1,'']]]
+  ['słowniki_1350',['Słowniki',['../group__dictionaries.html',1,'']]]
 ];

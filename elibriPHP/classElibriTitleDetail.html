@@ -100,11 +100,14 @@ $(function() {
 Metody publiczne</h2></td></tr>
 <tr class="memitem:abc335ffb9bee7db5423630cf2edffb56"><td class="memItemLeft" align="right" valign="top"><a id="abc335ffb9bee7db5423630cf2edffb56"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriTitleDetail.html#abc335ffb9bee7db5423630cf2edffb56">__construct</a> ($xml_fragment)</td></tr>
-<tr class="memdesc:abc335ffb9bee7db5423630cf2edffb56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Konstruuj obiekt na bazie fragmentu xml-a. <br /></td></tr>
+<tr class="memdesc:abc335ffb9bee7db5423630cf2edffb56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Konstruuj obiekt na bazie fragmentu xml-a Numer tomu stoi w ONIX-ie albo przy nazwie cyklu lub serii (poziom kolekcji, tak zapisuje go Elibri), albo przy tytule produktu (poziom produktu, tak zaleca ONIX). W obu przypadkach wynik jest ten sam: jeśli numer jest zapisany na poziomie produktu, a poziom kolekcji istnieje i nie ma własnego numeru, to numer należy do poziomu kolekcji. <br /></td></tr>
 <tr class="separator:abc335ffb9bee7db5423630cf2edffb56"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afb915f2bed8a77f8dbea7ad505b80559"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriTitleDetail.html#afb915f2bed8a77f8dbea7ad505b80559">full_title</a> ()</td></tr>
 <tr class="memdesc:afb915f2bed8a77f8dbea7ad505b80559"><td class="mdescLeft">&#160;</td><td class="mdescRight">pełen tytuł  <a href="classElibriTitleDetail.html#afb915f2bed8a77f8dbea7ad505b80559">Więcej...</a><br /></td></tr>
 <tr class="separator:afb915f2bed8a77f8dbea7ad505b80559"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:accbbec2a5e0d46ec69d8dc63aba1f9ea"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriTitleDetail.html#accbbec2a5e0d46ec69d8dc63aba1f9ea">full_title_or_null</a> ()</td></tr>
+<tr class="memdesc:accbbec2a5e0d46ec69d8dc63aba1f9ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">pełen tytuł  <a href="classElibriTitleDetail.html#accbbec2a5e0d46ec69d8dc63aba1f9ea">Więcej...</a><br /></td></tr>
+<tr class="separator:accbbec2a5e0d46ec69d8dc63aba1f9ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a70e037d41eff3453685b154446b4fea8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriTitleDetail.html#a70e037d41eff3453685b154446b4fea8">product_level</a> ()</td></tr>
 <tr class="memdesc:a70e037d41eff3453685b154446b4fea8"><td class="mdescLeft">&#160;</td><td class="mdescRight">instancja tytułu - na poziomie produktu  <a href="classElibriTitleDetail.html#a70e037d41eff3453685b154446b4fea8">Więcej...</a><br /></td></tr>
 <tr class="separator:a70e037d41eff3453685b154446b4fea8"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -117,6 +120,9 @@ Metody publiczne</h2></td></tr>
 <tr class="memitem:ac7c37c19c26043922252751e4e21b02b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriTitleDetail.html#ac7c37c19c26043922252751e4e21b02b">collection_level_title</a> ()</td></tr>
 <tr class="memdesc:ac7c37c19c26043922252751e4e21b02b"><td class="mdescLeft">&#160;</td><td class="mdescRight">pełen tytuł z poziomu kolekcji  <a href="classElibriTitleDetail.html#ac7c37c19c26043922252751e4e21b02b">Więcej...</a><br /></td></tr>
 <tr class="separator:ac7c37c19c26043922252751e4e21b02b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af890454132382f4317e674d979cc1e46"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriTitleDetail.html#af890454132382f4317e674d979cc1e46">series_level</a> ()</td></tr>
+<tr class="memdesc:af890454132382f4317e674d979cc1e46"><td class="mdescLeft">&#160;</td><td class="mdescRight">element z nazwą serii i numerem w serii - dla tytułu elementu Collection  <a href="classElibriTitleDetail.html#af890454132382f4317e674d979cc1e46">Więcej...</a><br /></td></tr>
+<tr class="separator:af890454132382f4317e674d979cc1e46"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="pub-attribs"></a>
 Atrybuty publiczne</h2></td></tr>
@@ -132,6 +138,14 @@ Atrybuty publiczne</h2></td></tr>
 &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriTitleDetail.html#a20dd7e1d67ef1133ec6e52438bffa3b5">$type_name</a></td></tr>
 <tr class="memdesc:a20dd7e1d67ef1133ec6e52438bffa3b5"><td class="mdescLeft">&#160;</td><td class="mdescRight">typ tytułu jako String - 'DISTINCTIVE_TITLE', 'ORIGINAL_TITLE', 'DISTRIBUTORS_TITLE' <br /></td></tr>
 <tr class="separator:a20dd7e1d67ef1133ec6e52438bffa3b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0eda10dd1ff578a1769de2be5dfae951"><td class="memItemLeft" align="right" valign="top"><a id="a0eda10dd1ff578a1769de2be5dfae951"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriTitleDetail.html#a0eda10dd1ff578a1769de2be5dfae951">$volume_number</a></td></tr>
+<tr class="memdesc:a0eda10dd1ff578a1769de2be5dfae951"><td class="mdescLeft">&#160;</td><td class="mdescRight">numer tomu zapisany w ONIX-ie przy tytule produktu (PartNumber w elemencie poziomu 01), NULL jeśli go tam nie było <br /></td></tr>
+<tr class="separator:a0eda10dd1ff578a1769de2be5dfae951"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f0f391fe096021f836e9a63c3ba324d"><td class="memItemLeft" align="right" valign="top"><a id="a6f0f391fe096021f836e9a63c3ba324d"></a>
+&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classElibriTitleDetail.html#a6f0f391fe096021f836e9a63c3ba324d">$volume_number_moved_to_collection</a> = False</td></tr>
+<tr class="memdesc:a6f0f391fe096021f836e9a63c3ba324d"><td class="mdescLeft">&#160;</td><td class="mdescRight">true, jeśli numer tomu zapisany przy tytule produktu został przypisany do poziomu kolekcji - patrz opis konstruktora <br /></td></tr>
+<tr class="separator:a6f0f391fe096021f836e9a63c3ba324d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Opis szczegółowy</h2>
 <div class="textblock"><p>klasa abstrahująca tytuł jeden z tytułów książki (tytuł właściwy, oryginalny, handlowy) </p>
@@ -196,6 +210,26 @@ Atrybuty publiczne</h2></td></tr>
 
 </div>
 </div>
+<a id="accbbec2a5e0d46ec69d8dc63aba1f9ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accbbec2a5e0d46ec69d8dc63aba1f9ea">&#9670;&nbsp;</a></span>full_title_or_null()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ElibriTitleDetail::full_title_or_null </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>pełen tytuł </p>
+<dl class="section return"><dt>Zwraca</dt><dd>String - pełne brzmienie tytułu, albo NULL, jeśli nie ma tytułu ani na poziomie kolekcji, ani produktu </dd></dl>
+
+</div>
+</div>
 <a id="a70e037d41eff3453685b154446b4fea8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a70e037d41eff3453685b154446b4fea8">&#9670;&nbsp;</a></span>product_level()</h2>
 
@@ -233,6 +267,26 @@ Atrybuty publiczne</h2></td></tr>
 
 <p>pełen tytuł z poziomu produktu </p>
 <dl class="section return"><dt>Zwraca</dt><dd>String albo NULL, jeśli brakuje danych </dd></dl>
+
+</div>
+</div>
+<a id="af890454132382f4317e674d979cc1e46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af890454132382f4317e674d979cc1e46">&#9670;&nbsp;</a></span>series_level()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">ElibriTitleDetail::series_level </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>element z nazwą serii i numerem w serii - dla tytułu elementu Collection </p>
+<dl class="section return"><dt>Zwraca</dt><dd>instancja <a class="el" href="classElibriTitleElement.html" title="Klasa reprezentująca jeden poziom tytułu lub serii.">ElibriTitleElement</a> z poziomu kolekcji, a gdy takiego nie ma - pierwszy element; NULL, jeśli tytuł nie ma elementów </dd></dl>
 
 </div>
 </div>

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['lista_20elementów_20do_20wycofania_1205',['Lista elementów do wycofania',['../deprecated.html',1,'']]]
+  ['lista_20elementów_20do_20wycofania_1353',['Lista elementów do wycofania',['../deprecated.html',1,'']]]
 ];
